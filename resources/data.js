@@ -25,31 +25,62 @@ const portfolioData = {
     },
 
 
-    // About Me
+        // About Me / My Expertise
     about: {
         domains: [
             {
-                title: "Data Analyst",
-                illustration: "resources/assets/images/expertise_data.png",
-                techIcons: ["database", "table", "bar-chart-2", "layout", "code"],
-                bullets: [
-                    "Performed data cleaning and exploratory analysis on real-world datasets.",
-                    "Automated data processing and reporting using Python and SQL.",
-                    "Built interactive dashboards for data visualization and insights.",
-                    "Applied statistical techniques to identify trends and support decision-making."
-                ]
+                badge: "Data Analytics & BI",
+                badgeIcon: "bar-chart-2",
+                title: "Data Analytics & BI",
+                summary: "Transforming raw data into clean models, automated reporting pipelines, and interactive KPI dashboards that empower decision-making.",
+                illustration: "resources/assets/images/expertise_data_analytics.png",
+                fallbackIllustration: "resources/assets/images/expertise_data.png",
+                                highlights: [
+                    {
+                        title: "Automated Dashboards & KPI Tracking",
+                        desc: "Developing interactive Power BI & Excel dashboards with DAX measures, dynamic slicers, and drill-through reporting."
+                    },
+                    {
+                        title: "Relational Modeling & Advanced SQL",
+                        desc: "Structuring clean star schemas, writing multi-table joins, CTEs, and window functions to aggregate enterprise data."
+                    },
+                    {
+                        title: "Exploratory & Statistical Analysis",
+                        desc: "Leveraging Python (Pandas, NumPy) to analyze revenue drivers, detect trends, conduct cohort analysis, and surface insights."
+                    },
+                    {
+                        title: "ETL Workflows & Quality Assurance",
+                        desc: "Cleaning, restructuring, and validating messy real-world datasets into reliable, standardized reporting tables."
+                    }
+                ],
+                techStack: ["Power BI", "SQL", "Python", "Advanced Excel", "DAX", "Data Modeling", "ETL", "Tableau"]
             },
             {
-                title: "Generative AI & Prompting",
-                illustration: "resources/assets/images/ai-domain.png",
-                techIcons: ["brain", "message-square", "shield-check", "edit-3", "check-circle"],
-                bullets: [
-                    "Completed 500+ RLHF and SFT evaluation tasks for LLM outputs.",
-                    "Evaluated responses on truthfulness, reasoning, safety, and instruction adherence.",
-                    "Performed side-by-side (SxS) comparisons and provided structured feedback.",
-                    "Applied prompt engineering to improve response quality and consistency.",
-                    "Identified failure patterns and suggested improvements for model responses."
-                ]
+                badge: "Generative AI & LLM Evaluation",
+                badgeIcon: "sparkles",
+                title: "Generative AI & LLM Evaluation",
+                summary: "Auditing, benchmarking, and aligning state-of-the-art LLMs through rigorous RLHF evaluations, prompt engineering, and safety auditing to ensure accuracy and truthfulness.",
+                illustration: "resources/assets/images/expertise_genai.png",
+                fallbackIllustration: "resources/assets/images/ai-domain.png",
+                highlights: [
+                    {
+                        title: "RLHF & SFT Human Evaluation",
+                        desc: "Completed 500+ qualitative tasks assessing instruction following, multi-turn coherence, and reasoning accuracy."
+                    },
+                    {
+                        title: "Truthfulness & Hallucination Auditing",
+                        desc: "Rigorously verifying model calculations, quantitative claims, and factual citations against authoritative ground truth."
+                    },
+                    {
+                        title: "Prompt Engineering & Query Synthesis",
+                        desc: "Crafting structured system prompts, few-shot templates, and Text-to-SQL workflows to reliably extract analytical answers."
+                    },
+                    {
+                        title: "Safety, Policy & SxS Benchmarking",
+                        desc: "Performing side-by-side model evaluations to identify failure patterns, bias, and policy compliance across diverse test cases."
+                    }
+                ],
+                techStack: ["RLHF Evaluation", "Prompt Engineering", "Text-to-SQL", "Model Auditing", "AI Safety", "SxS Benchmarking"]
             }
         ]
     },

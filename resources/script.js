@@ -100,37 +100,83 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // 2. Render About Section (Redesigned)
+        // 2. Render About Section (My Expertise — Unboxed Modern Editorial Flow)
     const knowledgeContainer = document.getElementById('knowledgeContainer');
-    if (knowledgeContainer && portfolioData.about.domains) {
+    if (knowledgeContainer && portfolioData.about && portfolioData.about.domains) {
         knowledgeContainer.innerHTML = ''; // Clear
-        portfolioData.about.domains.forEach((domain, index) => {
-            const row = document.createElement('div');
-            row.classList.add('knowledge-row', 'fade-up');
-            // If you want alternating illustrations similar to the reference, 
-            // you can uncomment the next line:
-            if (index % 2 !== 0) row.classList.add('reverse');
 
-            const techIconsHtml = domain.techIcons.map(icon => `<i data-lucide="${icon}"></i>`).join('');
-            const bulletsHtml = domain.bullets.map(bullet => `<li>${bullet}</li>`).join('');
+        // Open Editorial Flow (Zero Cards / Zero Filter Bar / Clean Direct Flow)
+        const flowContainer = document.createElement('div');
+        flowContainer.className = 'expertise-open-flow';
+
+        portfolioData.about.domains.forEach((domain, index) => {
+            const isReverse = index % 2 !== 0;
+
+            // Unboxed 2x2 capabilities matrix with sleek left accent bars
+            const capabilitiesHtml = (domain.highlights || []).map((h, hi) => `
+                <div class="open-capability-cell">
+                    <div class="open-cap-header">
+                        <span class="open-cap-index">${String(hi + 1).padStart(2, '0')}.</span>
+                        <h4 class="open-cap-title">${h.title}</h4>
+                    </div>
+                    <p class="open-cap-desc">${h.desc}</p>
+                </div>
+            `).join('');
+
+            // Clean minimalist technology chips
+            const techPillsHtml = (domain.techStack || []).map(t => `
+                <span class="open-tech-chip">${t}</span>
+            `).join('');
+
+            const row = document.createElement('div');
+            row.className = `expertise-feature-row ${isReverse ? 'reverse' : ''} fade-up`;
+            row.dataset.domainIndex = index;
 
             row.innerHTML = `
-                <div class="row-illustration">
-                    <img src="${domain.illustration}" alt="${domain.title}" loading="lazy" width="400" height="300">
-                </div>
-                <div class="row-content">
-                    <h3>${domain.title}</h3>
-                    <div class="domain-tech-icons">
-                        ${techIconsHtml}
+                <div class="expertise-visual-canvas">
+                    <div class="expertise-ambient-glow"></div>
+                    <div class="expertise-artwork-anchor">
+                        <img src="${domain.illustration}" 
+                             alt="${domain.title}" 
+                             class="expertise-floating-artwork"
+                             loading="lazy"
+                             onerror="if(this.src!=='${domain.fallbackIllustration}'){this.src='${domain.fallbackIllustration}';}">
                     </div>
-                    <ul class="row-bullets">
-                        ${bulletsHtml}
-                    </ul>
+                </div>
+
+                <div class="expertise-editorial-column">
+                    <h3 class="expertise-editorial-title">${domain.title}</h3>
+                    <p class="expertise-editorial-lead">${domain.summary}</p>
+
+                    <div class="expertise-open-capabilities">
+                        ${capabilitiesHtml}
+                    </div>
+
+                    <div class="expertise-editorial-tools">
+                        <span class="editorial-tools-prefix">Core Stack:</span>
+                        <div class="editorial-tools-list">
+                            ${techPillsHtml}
+                        </div>
+                    </div>
                 </div>
             `;
-            knowledgeContainer.appendChild(row);
+
+            flowContainer.appendChild(row);
+
+            // Add hairline separator between domains
+            if (index < portfolioData.about.domains.length - 1) {
+                const divider = document.createElement('div');
+                divider.className = 'expertise-open-divider';
+                divider.innerHTML = `
+                    <span class="open-divider-line"></span>
+                    <span class="open-divider-glyph">✦</span>
+                    <span class="open-divider-line"></span>
+                `;
+                flowContainer.appendChild(divider);
+            }
         });
-        // Re-run lucide icons for the new elements
+
+        knowledgeContainer.appendChild(flowContainer);
         if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
