@@ -25,7 +25,7 @@ const portfolioData = {
     },
 
 
-        // About Me / My Expertise
+    // About Me / My Expertise
     about: {
         domains: [
             {
@@ -35,7 +35,7 @@ const portfolioData = {
                 summary: "Transforming raw data into clean models, automated reporting pipelines, and interactive KPI dashboards that empower decision-making.",
                 illustration: "resources/assets/images/expertise_data_analytics.png",
                 fallbackIllustration: "resources/assets/images/expertise_data.png",
-                                highlights: [
+                highlights: [
                     {
                         title: "Automated Dashboards & KPI Tracking",
                         desc: "Developing interactive Power BI & Excel dashboards with DAX measures, dynamic slicers, and drill-through reporting."
@@ -234,46 +234,58 @@ const portfolioData = {
     // Certifications
     certifications: [
         {
-            title: "6 Months Training Program in Data Analytics",
+            title: "6 Months Training programme in Data Analytics",
             issuer: "EME Academy, Kolkata",
             year: "Oct 2026",
             image: "resources/assets/certificate/FreeCodeCampDA.png",
-            credentialLink: "https://drive.google.com/file/d/1NITEIUVV6bcSntV6AV7su-meiF3-fQ4A/view?usp=sharing"
+            credentialLink: "https://drive.google.com/file/d/1NITEIUVV6bcSntV6AV7su-meiF3-fQ4A/view?usp=sharing",
+            status: "Completed",
+            tags: ["Excel", "Power BI", "SQL", "Python", "Tableau", "Statistics"]
         },
         {
             title: "30 Days Power BI Micro Course",
             issuer: "SkillCourse",
             year: "Aug 2026",
             image: "resources/assets/certificate/SC-G5N0MNQ4HR.png",
-            credentialLink: "https://drive.google.com/file/d/1YVsL0f3A75j3Uv_rIGD2uVEqaHGaT1NF/view?usp=sharing"
+            credentialLink: "https://drive.google.com/file/d/1YVsL0f3A75j3Uv_rIGD2uVEqaHGaT1NF/view?usp=sharing",
+            status: "Completed",
+            tags: ["Power BI", "DAX", "Data Modeling", "Dashboard"]
         },
         {
-            title: "Career Essentials in Data Analysis by Microsoft and LinkedIn",
-            issuer: "LinkedIn Learning",
+            title: "Career Essentials in Data Analysis",
+            issuer: "Microsoft & LinkedIn",
             year: "June 2025",
             image: "resources/assets/certificate/LinkedinDA.jpg",
-            credentialLink: "https://www.linkedin.com/learning/certificates/1899cbc5a9bcf6d12c823c702aeed4c975e463580ebceb87222d61ca65718aee"
+            credentialLink: "https://www.linkedin.com/learning/certificates/1899cbc5a9bcf6d12c823c702aeed4c975e463580ebceb87222d61ca65718aee",
+            status: "Completed",
+            tags: ["Data Analysis", "Excel", "SQL", "BI Reporting"]
         },
         {
-            title: "Deloitte Australia - Data Analytics Job Simulation",
-            issuer: "Forage",
+            title: "Deloitte Data Analytics Simulation",
+            issuer: "Deloitte Australia · Forage",
             year: "May 2025",
             image: "resources/assets/certificate/DeloitteDA.png",
-            credentialLink: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_cYkMuanGSYDTrvMry_1748362553606_completion_certificate.pdf"
+            credentialLink: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_cYkMuanGSYDTrvMry_1748362553606_completion_certificate.pdf",
+            status: "Completed",
+            tags: ["Data Analytics", "Forecasting", "Tableau", "Insights"]
         },
         {
             title: "AWS Academy Cloud Foundations",
             issuer: "Amazon Web Services (AWS)",
             year: "Sept 2023",
             image: "resources/assets/certificate/AWS2023.png",
-            credentialLink: "https://www.credly.com/badges/2022e39a-a797-4f35-a533-5a15904b193b"
+            credentialLink: "https://www.credly.com/badges/2022e39a-a797-4f35-a533-5a15904b193b",
+            status: "Completed",
+            tags: ["Cloud Computing", "AWS", "Security", "Architecture"]
         },
         {
-            title: "Red hat System Administration I (RH124)",
+            title: "Red Hat System Administration I (RH124)",
             issuer: "KIIT University",
             year: "Sept 2023",
             image: "resources/assets/certificate/RH124.png",
-            credentialLink: "https://drive.google.com/file/d/10hKq3nuzWNbJDoVwxEaj7O4YDy9MGqMQ/view?usp=sharing"
+            credentialLink: "https://drive.google.com/file/d/10hKq3nuzWNbJDoVwxEaj7O4YDy9MGqMQ/view?usp=sharing",
+            status: "Completed",
+            tags: ["Linux", "Red Hat", "SysAdmin", "Shell"]
         }
     ]
 };

@@ -989,45 +989,110 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 7. Render Certifications Section
+    
+    // Certificate Image Preview Modal Helper
+    window.openCertificatePreview = function(imageUrl, title) {
+        if (!imageUrl) return;
+        const modal = document.getElementById('imageZoomModal');
+        const modalImg = document.getElementById('imageZoomImg');
+        const modalTitle = document.getElementById('imageZoomTitle');
+        const modalCounter = document.getElementById('imageZoomCounter');
+        const prevBtn = document.getElementById('imageZoomPrevBtn');
+        const nextBtn = document.getElementById('imageZoomNextBtn');
+        const dots = document.getElementById('imageZoomDots');
+        const closeBtn = document.getElementById('imageZoomCloseBtn');
+
+        if (!modal || !modalImg) {
+            window.open(imageUrl, '_blank');
+            return;
+        }
+
+        modalImg.src = imageUrl;
+        if (modalTitle) modalTitle.textContent = title || 'Certificate Preview';
+        if (modalCounter) modalCounter.style.display = 'none';
+        if (prevBtn) prevBtn.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (dots) dots.innerHTML = '';
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        const closeModal = () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (closeBtn) closeBtn.removeEventListener('click', closeModal);
+            modal.removeEventListener('click', onBackdropClick);
+            document.removeEventListener('keydown', onEsc);
+        };
+
+        const onBackdropClick = (e) => {
+            if (e.target === modal) closeModal();
+        };
+
+        const onEsc = (e) => {
+            if (e.key === 'Escape') closeModal();
+        };
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', onBackdropClick);
+        document.addEventListener('keydown', onEsc);
+    };
+
     const certGrid = document.getElementById('certGrid');
     if (certGrid && portfolioData.certifications) {
         certGrid.innerHTML = '';
         portfolioData.certifications.forEach((cert, index) => {
             const card = document.createElement('div');
-            card.classList.add('cert-card-refined', 'fade-up');
-            card.style.transitionDelay = `${index * 0.1}s`;
+            card.classList.add('cert-modern-card', 'fade-up');
+            card.style.transitionDelay = `${index * 0.08}s`;
+            const safeTitle = (cert.title || '').replace(/'/g, "\\'");
+            const issuerLine = cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer;
 
-            const metaHeaderHtml = cert.year ? `
-                <p class="cert-meta-header">
-                    <span>${cert.issuer}</span>
-                    <span class="cert-meta-dot">•</span>
-                    <span>${cert.year}</span>
-                </p>
-            ` : `
-                <p class="cert-meta-header">
-                    <span>${cert.issuer}</span>
-                </p>
-            `;
-
-            const imageHtml = cert.image ? `
-                <div class="cert-image-container">
-                    <img src="${cert.image}" alt="${cert.title}" loading="lazy" class="cert-card-img">
+            const tagsHtml = (cert.tags && cert.tags.length > 0) ? `
+                <div class="cert-tags-row">
+                    ${cert.tags.map(t => `<span class="cert-pill-tag">${t}</span>`).join('')}
                 </div>
             ` : '';
 
             card.innerHTML = `
-                ${imageHtml}
-                <div class="cert-card-body">
-                    ${metaHeaderHtml}
-                    <h3 class="cert-title-refined">${cert.title}</h3>
-                    <a href="${cert.credentialLink}" class="cert-verify-corner-btn" target="_blank" rel="noopener noreferrer" title="Verify Credential">
-                        <i data-lucide="shield-check" class="cert-corner-icon"></i>
-                        <span>Verify</span>
-                    </a>
+                <div class="cert-card-inner">
+                    <div class="cert-thumb-box" title="Click to preview certificate" onclick="openCertificatePreview('${cert.image}', '${safeTitle}')">
+                        ${cert.image ? `
+                            <img src="${cert.image}" alt="${cert.title}" class="cert-thumb-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        ` : ''}
+                        <div class="cert-thumb-fallback" style="${cert.image ? 'display: none;' : 'display: flex;'}">
+                            <svg width="34" height="26" viewBox="0 0 34 26" fill="none">
+                                <rect x="3" y="3" width="28" height="3.5" rx="1.75" fill="#64748B"/>
+                                <rect x="3" y="11" width="28" height="4" rx="2" fill="#D97706"/>
+                                <rect x="3" y="19.5" width="28" height="3.5" rx="1.75" fill="#64748B"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="cert-content-area">
+                        <h3 class="cert-title-text">${cert.title}</h3>
+                        <p class="cert-issuer-text">${issuerLine}</p>
+                        ${tagsHtml}
+                        <div class="cert-actions-row">
+                            ${cert.credentialLink ? `
+                                <a href="${cert.credentialLink}" target="_blank" rel="noopener noreferrer" class="cert-btn-verify">
+                                    <i data-lucide="badge-check"></i>
+                                    <span>Verify</span>
+                                </a>
+                            ` : ''}
+                            ${cert.image ? `
+                                <button type="button" class="cert-btn-view" onclick="openCertificatePreview('${cert.image}', '${safeTitle}')">
+                                    <i data-lucide="image"></i>
+                                    <span>View certificate</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
                 </div>
             `;
             certGrid.appendChild(card);
         });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
     // 8. Render Contact Links
