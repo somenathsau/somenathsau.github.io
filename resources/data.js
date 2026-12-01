@@ -96,35 +96,44 @@ const portfolioData = {
     // Experience
     experience: [
         {
-            role: "Data Science Intern",
-            company: "CodeClause",
+            role: "AI Annotation & Evaluation Contributor",
+            type: "Freelance",
+            company: "OneForma (Centific Global Solutions Inc)",
             location: "Remote",
-            duration: "Nov 2023 – Dec 2023",
-            type: "Internship",
-            metrics: [
-                { val: "85%+", label: "Accuracy" },
-                { val: "2", label: "ML Models" }
-            ],
-            techStack: ["Python", "Scikit-learn", "Numpy", "Pandas", "Exploratory Data Analysis"],
-            description: "Developed machine learning models for Speech Emotion Recognition and Loan Risk Prediction, " +
-                "and conducted large-scale Uber ride data analysis. Improved model performance through feature " +
-                "engineering, exploratory data analysis (EDA), and optimization, achieving 85%+ accuracy."
+            startDate: "Jan 2026",
+            endDate: "Present",
+            startDateTime: "2026-01",
+            endDateTime: "",
+            description: "Performed image annotation, CYU action-item evaluation, text-to-image safety and quality rating, and model performance assessments.",
+            // stats: ["..."], // Optional: add your verified stats array here when ready
+            skills: ["Image Annotation", "CYU Action Items", "Text-to-Image Rating", "Performance Rating", "Image Safety"]
         },
         {
             role: "AI Contributor",
+            type: "Freelance",
             company: "Outlier AI",
             location: "Remote",
-            duration: "Sep 2024 – May 2025",
-            type: "Freelance",
-            metrics: [
-                { val: "2,000+", label: "Safety Translations" },
-                { val: "500+", label: "RLHF Tasks" },
-                { val: "95%", label: "Accuracy" }
-            ],
-            techStack: ["RLHF", "AI Safety", "Multilingual Safety", "Image Safety", "Bias Auditing", "Prompt Engineering"],
-            description: "Completed 500+ RLHF/SFT evaluation tasks and 2,000+ multilingual translations of harmful, explicit (18+), and sensitive terminology to train model safety filters. Audited image-generation outputs for visual distortion, factual errors, legal compliance, and religious or cultural bias while maintaining 95%+ quality accuracy."
+            startDate: "Sep 2024",
+            endDate: "May 2025",
+            startDateTime: "2024-09",
+            endDateTime: "2025-05",
+            description: "Reviewed LLM responses for RLHF and SFT, assessing instruction adherence, truthfulness, reasoning and safety compliance.",
+            stats: ["500+ tasks", "95%+ quality score", "4+ projects"],
+            skills: ["RLHF", "SFT Annotation", "Response Evaluation", "AI Safety", "Prompt Engineering"]
+        },
+        {
+            role: "Data Science Intern",
+            type: "Internship",
+            company: "CodeClause",
+            location: "Remote",
+            startDate: "Nov 2023",
+            endDate: "Dec 2023",
+            startDateTime: "2023-11",
+            endDateTime: "2023-12",
+            description: "Built Speech Emotion Recognition and Loan Risk Prediction models and analyzed large-scale Uber ride data.",
+            stats: ["85%+ model accuracy", "2 ML models"],
+            skills: ["Python", "Scikit-learn", "NumPy", "Pandas"]
         }
-
     ],
 
     // Projects

@@ -198,79 +198,72 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Render Experience Section
+    // 4. Render Experience Section (Minimal Editorial Rows)
     const experienceTimeline = document.getElementById('experienceTimeline');
-    if (experienceTimeline) {
-        // Helper to parse "Month Year" into Date object
-        const parseDate = (dateStr) => {
+    if (experienceTimeline && Array.isArray(portfolioData.experience)) {
+        experienceTimeline.innerHTML = '';
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const parseMonthYear = (dateStr) => {
             if (!dateStr) return new Date(0);
-            const parts = dateStr.trim().split(' ');
+            const clean = dateStr.trim();
+            if (/^(present|current|ongoing)$/i.test(clean)) return new Date(9999, 11, 31);
+            const parts = clean.split(/\s+/);
             if (parts.length < 2) return new Date(0);
             const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            const month = monthNames.indexOf(parts[0]);
-            const year = parseInt(parts[1]);
-            return new Date(year, month);
+            const monthIdx = monthNames.findIndex(m => m.toLowerCase() === parts[0].slice(0, 3).toLowerCase());
+            const year = parseInt(parts[1], 10);
+            return new Date(isNaN(year) ? 0 : year, monthIdx >= 0 ? monthIdx : 0);
         };
 
-        // Sort by End Date (Descending) - Latest First
         const sortedExperience = [...portfolioData.experience].sort((a, b) => {
-            // Extract dates: "Nov 2023 - Dec 2023" or "Nov 2023 – Dec 2023"
-            const getEndDate = (duration) => {
-                if (!duration) return new Date(0);
-                const parts = duration.split(/[-–—]/);
-                const endStr = parts[1] ? parts[1].trim() : parts[0].trim(); // If no end, use start (or handle 'Present')
-                if (endStr.toLowerCase() === 'present' || endStr.toLowerCase() === 'ongoing') return new Date(); // Future/Now
-                return parseDate(endStr);
+            const getEndDate = (item) => {
+                if (item.endDate) return parseMonthYear(item.endDate);
+                if (!item.duration) return new Date(0);
+                const parts = item.duration.split(/[-–—]/);
+                return parseMonthYear(parts[1] || parts[0]);
             };
-
-            return getEndDate(b.duration) - getEndDate(a.duration);
+            return getEndDate(b) - getEndDate(a);
         });
 
         sortedExperience.forEach((exp, index) => {
-            const item = document.createElement('div');
-            item.classList.add('timeline-item', 'fade-up');
-            item.style.transitionDelay = `${index * 0.1}s`;
+            let startStr = exp.startDate || '';
+            let endStr = exp.endDate || '';
+            if (!startStr && exp.duration) {
+                const parts = exp.duration.split(/[-–—]/).map(s => s.trim());
+                startStr = parts[0] || '';
+                endStr = parts[1] || '';
+            }
 
-            const metricsHtml = exp.metrics ? exp.metrics.map(m => `
-                <span class="refined-exp-metric"><span class="metric-dot">•</span><span class="metric-text">${m.val} ${m.label}</span></span>
-            `).join('') : '';
+            const companyLine = [exp.company, exp.location || 'Remote'].filter(Boolean).join(' · ');
+            const statsList = Array.isArray(exp.stats)
+                ? exp.stats.filter(Boolean)
+                : (exp.metrics ? exp.metrics.map(m => `${m.val} ${m.label}`) : []);
+            const skillsList = exp.skills || exp.techStack || [];
 
-            const tagsHtml = exp.techStack ? exp.techStack.map(t => `
-                <span class="refined-exp-skill">${t}</span>
-            `).join('') : '';
+            const article = document.createElement('article');
+            article.className = `exp-row fade-up${prefersReducedMotion ? ' visible' : ''}`;
+            if (!prefersReducedMotion) {
+                article.style.transitionDelay = `${index * 0.08}s`;
+            }
 
-            item.innerHTML = `
-                <div class="timeline-dot"></div>
-                <div class="refined-exp-card">
-                    <div class="refined-exp-header">
-                        <div class="exp-header-content">
-                            <div class="exp-header-top">
-                                <div class="exp-title-wrapper">
-                                    <h3 class="refined-exp-title">${exp.role}</h3>
-                                </div>
-                                <span class="refined-exp-badge">${exp.type}</span>
-                            </div>
-                            <div class="exp-header-bottom">
-                                <p class="refined-exp-company">${exp.company} <span class="muted-dot">·</span> ${exp.location || 'Remote'}</p>
-                                <p class="refined-exp-date">${exp.duration}</p>
-                            </div>
-                        </div>
+            article.innerHTML = `
+                <div class="exp-date-col">
+                    <time${exp.startDateTime ? ` datetime="${exp.startDateTime}"` : ''}>${startStr}${endStr ? ' &ndash;' : ''}</time>
+                    ${endStr ? `<time${exp.endDateTime ? ` datetime="${exp.endDateTime}"` : ''}>${endStr}</time>` : ''}
+                </div>
+                <div class="exp-content-col">
+                    <div class="exp-title-row">
+                        <h3 class="exp-role-title">${exp.role}</h3>
+                        ${exp.type ? `<span class="exp-type-tag">${exp.type}</span>` : ''}
                     </div>
-                    
-                    <div class="refined-exp-body">
-                        <div class="refined-exp-metrics">
-                            ${metricsHtml}
-                        </div>
-                        
-                        <p class="refined-exp-description">${exp.description}</p>
-                        
-                        <div class="refined-exp-skills">
-                            ${tagsHtml}
-                        </div>
-                    </div>
+                    ${companyLine ? `<p class="exp-company">${companyLine}</p>` : ''}
+                    ${exp.description ? `<p class="exp-summary">${exp.description}</p>` : ''}
+                    ${statsList.length ? `<p class="exp-stats">${statsList.join(' · ')}</p>` : ''}
+                    ${skillsList.length ? `<p class="exp-skills">${skillsList.join(' · ')}</p>` : ''}
                 </div>
             `;
-            experienceTimeline.appendChild(item);
+            experienceTimeline.appendChild(article);
         });
     }
 
@@ -1284,7 +1277,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Otherwise, this delay applies to the hover effect too, causing lag.
                 setTimeout(() => {
                     target.style.transitionDelay = '0s';
-                    target.style.transition = 'transform 0.1s ease-out, box-shadow 0.4s ease'; // Enforce snappy hover
+                    if (!target.classList.contains('exp-row')) {
+                        target.style.transition = 'transform 0.1s ease-out, box-shadow 0.4s ease'; // Enforce snappy hover
+                    }
                 }, 1000); // Wait 1s for entrance to finish
 
                 observer.unobserve(target);
