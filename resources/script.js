@@ -898,13 +898,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Tools & Technologies
             "SQL Server (SSMS)": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#CC292B" fill-opacity="0.12"/><ellipse cx="12" cy="7" rx="7" ry="2.5" fill="#CC292B"/><path d="M5 7v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V7" fill="#B91C1C"/><path d="M5 11v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4" fill="#991B1B"/><ellipse cx="12" cy="7" rx="5" ry="1.5" fill="#FCA5A5"/></svg>`,
             "MySQL": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M19 12c-1.5-2.5-4-4-7-4-4.5 0-8 3.5-8 8h15c0-1.5-.5-2.8-1-4z" fill="#00758F" fill-opacity="0.2"/><path d="M4.5 15.5c2-4 6-6.5 10.5-5.5 2 .5 3.5 1.8 4 3.5-1.5-.5-3.5-.5-5 0-3 1-5.5 3-7 4.5-.8-.8-1.7-1.6-2.5-2.5z" fill="#00758F"/><circle cx="16.5" cy="11.5" r="1" fill="#F29111"/><path d="M18.5 14c1 2 2.5 3 4 3-1 1-3 1.5-4.5.5.3-1.2.5-2.3.5-3.5z" fill="#F29111"/></svg>`,
+            "Google Sheets": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" fill="#0F9D58"/><path d="M14 2v6h6l-6-6z" fill="#87CEAC"/><rect x="7" y="11" width="10" height="7" rx="1" stroke="#FFFFFF" stroke-width="1.3"/><line x1="7" y1="14.5" x2="17" y2="14.5" stroke="#FFFFFF" stroke-width="1.2"/><line x1="11.5" y1="11" x2="11.5" y2="18" stroke="#FFFFFF" stroke-width="1.2"/></svg>`,
             "Git & GitHub": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="6" cy="6" r="2.5" fill="#F05032"/><circle cx="6" cy="18" r="2.5" fill="#F05032"/><circle cx="18" cy="9" r="2.5" fill="#F05032"/><path d="M6 8.5v7M8 7.5l8 2.5" stroke="#F05032" stroke-width="1.8" stroke-linecap="round"/></svg>`,
             "Jupyter Notebook": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 4.5c4.5 0 8 1.8 8 4 0 1.2-1 2.2-2.5 3-1-1.3-3.2-2.2-5.5-2.2s-4.5.9-5.5 2.2C5 10.7 4 9.7 4 8.5c0-2.2 3.5-4 8-4z" fill="#F37626"/><path d="M12 19.5c-4.5 0-8-1.8-8-4 0-1.2 1-2.2 2.5-3 1 1.3 3.2 2.2 5.5 2.2s4.5-.9 5.5-2.2c1.5.8 2.5 1.8 2.5 3 0 2.2-3.5 4-8 4z" fill="#F37626"/><circle cx="18" cy="6.5" r="1.3" fill="#6E6E6E"/><circle cx="6" cy="17.5" r="1.3" fill="#6E6E6E"/><circle cx="19" cy="16.5" r="1.3" fill="#6E6E6E"/></svg>`,
-            "VS Code": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M17.5 2.5l4 2v15l-4 2-10-7.5-5 4V6l5 4 10-7.5z" fill="#007ACC" fill-opacity="0.2"/><path d="M17.5 2.5l4 2v15l-4 2-8.5-7.5 8.5-11.5z" fill="#007ACC"/><path d="M17.5 8.5l-6 3.5 6 3.5v-7z" fill="#1F9CF0"/><path d="M2.5 6l5 4-5 4V6z" fill="#0065A9"/><path d="M7.5 10l10-7.5v6L11 12l-3.5-2z" fill="#117CAD"/><path d="M7.5 14l10 7.5v-6L11 12l-3.5 2z" fill="#005A9E"/></svg>`,
-
-            // Web
-            "HTML 5": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" fill="#E34F26"/><path d="M12 4.5v15.5l5.2-1.6L18.5 4.5H12z" fill="#EF652A"/><path d="M8 8.5h8l-.3 3H9.5l.2 2.5h6l-.4 4.5-3.3 1-3.3-1-.2-2h-2l.3 3.5 5.2 1.5 5.2-1.5.7-8H7.7l.3-3z" fill="#FFFFFF"/></svg>`,
-            "CSS 3": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" fill="#1572B6"/><path d="M12 4.5v15.5l5.2-1.6L18.5 4.5H12z" fill="#33A9DC"/><path d="M8 8.5h8l-.3 3H9.5l.2 2.5h6l-.4 4.5-3.3 1-3.3-1-.2-2h-2l.3 3.5 5.2 1.5 5.2-1.5.7-8H7.7l.3-3z" fill="#FFFFFF"/></svg>`
+            "VS Code": `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M17.5 2.5l4 2v15l-4 2-10-7.5-5 4V6l5 4 10-7.5z" fill="#007ACC" fill-opacity="0.2"/><path d="M17.5 2.5l4 2v15l-4 2-8.5-7.5 8.5-11.5z" fill="#007ACC"/><path d="M17.5 8.5l-6 3.5 6 3.5v-7z" fill="#1F9CF0"/><path d="M2.5 6l5 4-5 4V6z" fill="#0065A9"/><path d="M7.5 10l10-7.5v6L11 12l-3.5-2z" fill="#117CAD"/><path d="M7.5 14l10 7.5v-6L11 12l-3.5 2z" fill="#005A9E"/></svg>`
         };
 
         // Intelligent lookup helper so any naming variation or casing gets the correct brand icon
@@ -921,6 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lower.includes('matplotlib')) return skillIcons['Matplotlib'];
             if (lower.includes('tableau')) return skillIcons['Tableau'];
             if (lower.includes('visualis') || lower.includes('visualiz')) return skillIcons['Data Visualisation'];
+            if (lower.includes('google sheets') || lower.includes('sheets')) return skillIcons['Google Sheets'];
             if (lower.includes('excel')) return skillIcons['Advanced Excel'];
             if (lower.includes('power bi') || lower.includes('powerbi')) return skillIcons['Power BI'];
             if (lower.includes('sql server') || lower.includes('ssms')) return skillIcons['SQL Server (SSMS)'];
@@ -933,9 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lower.includes('jupyter')) return skillIcons['Jupyter Notebook'];
             if (lower.includes('vs code') || lower.includes('vscode')) return skillIcons['VS Code'];
             if (lower.includes('git')) return skillIcons['Git & GitHub'];
-            if (lower.includes('html')) return skillIcons['HTML 5'];
-            if (lower.includes('css')) return skillIcons['CSS 3'];
-                        if (lower.includes('text-to-sql') || lower.includes('text to sql') || (lower.includes('sql') && lower.includes('gen'))) return skillIcons['Text-to-SQL Generation'];
+            if (lower.includes('text-to-sql') || lower.includes('text to sql') || (lower.includes('sql') && lower.includes('gen'))) return skillIcons['Text-to-SQL Generation'];
             if (lower.includes('insight') || lower.includes('summariz')) return skillIcons['Automated Insights & Summarization'];
             if (lower.includes('synthetic')) return skillIcons['Synthetic Data Generation'];
             if (lower.includes('hallucination')) return skillIcons['Hallucination Detection'];
@@ -950,10 +946,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const categoryIcons = {
-            analytics: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none"><rect x="4" y="14" width="4.5" height="10" rx="2" fill="#F59E0B"/><rect x="11.5" y="9" width="4.5" height="15" rx="2" fill="#D97706"/><rect x="19" y="4" width="4.5" height="20" rx="2" fill="#B45309"/><path d="M5 12l6.5-5 7-2 5-2" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/><circle cx="23.5" cy="3" r="2" fill="#22C55E"/></svg>`,
-            genai: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none"><path d="M14 2c.8 5.6 5.4 10.2 11 11-5.6.8-10.2 5.4-11 11-.8-5.6-5.4-10.2-11-11 5.6-.8 10.2-5.4 11-11z" fill="url(#genaiGrad)"/><circle cx="21" cy="6" r="2.5" fill="#F59E0B"/><circle cx="6" cy="20" r="1.5" fill="#EC4899"/><defs><linearGradient id="genaiGrad" x1="3" y1="2" x2="25" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#A855F7"/><stop offset="0.5" stop-color="#EC4899"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs></svg>`,
-            tools: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none"><rect x="3" y="4" width="22" height="18" rx="4.5" fill="#1E293B" stroke="#3B82F6" stroke-width="1.8"/><circle cx="6.5" cy="7.5" r="1" fill="#EF4444"/><circle cx="9.5" cy="7.5" r="1" fill="#F59E0B"/><circle cx="12.5" cy="7.5" r="1" fill="#10B981"/><path d="M7 14l3.5 2.5L7 19" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="13" y1="19" x2="18" y2="19" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-            web: `<svg viewBox="0 0 28 28" width="24" height="24" fill="none"><rect x="3" y="4" width="22" height="19" rx="4.5" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/><circle cx="6.5" cy="7.5" r="1" fill="#EF4444"/><circle cx="9.5" cy="7.5" r="1" fill="#F59E0B"/><circle cx="12.5" cy="7.5" r="1" fill="#10B981"/><path d="M9 13.5l-2.5 2.5 2.5 2.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="13" y2="20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><path d="M19 13.5l2.5 2.5-2.5 2.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+            analytics: `<i data-lucide="bar-chart-2" aria-hidden="true"></i>`,
+            genai: `<i data-lucide="sparkles" aria-hidden="true"></i>`,
+            tools: `<i data-lucide="terminal" aria-hidden="true"></i>`
         };
 
         const gridWrapper = document.createElement('div');

@@ -4383,17 +4383,17 @@ section:nth-of-type(even) {
     }
 }
 
-/* Skills Section: 4 Cards in 1 Row (Desktop Single-Row Layout with Brand Icons) */
+/* Skills Section: 3 Cards in 1 Row (Desktop Single-Row Layout) */
 #skills .container {
-    max-width: 1360px;
+    max-width: 1180px;
 }
 
 .skills-cards-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
     width: 100%;
-    margin-top: 15px;
+    margin-top: 18px;
     align-items: stretch;
 }
 
@@ -4444,50 +4444,31 @@ section:nth-of-type(even) {
 }
 
 .skill-icon-badge {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 0.5px solid rgba(var(--accent-rgb), 0.24);
+    color: var(--edu-cta-text);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .skill-category-card:hover .skill-icon-badge {
     transform: scale(1.06);
 }
 
-/* Category specific badge styling */
-.skill-badge-analytics {
-    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18);
-}
-
-.skill-badge-genai {
-    background: linear-gradient(135deg, #FAF5FF, #F3E8FF);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.18);
-}
-
-.skill-badge-tools {
-    background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.18);
-}
-
-.skill-badge-web {
-    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18);
-}
-
-.skill-icon-badge svg {
+.skill-icon-badge svg,
+.skill-icon-badge i {
     display: block;
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
 }
 
 .skill-header-meta {
@@ -4601,24 +4582,10 @@ section:nth-of-type(even) {
     box-shadow: 0 12px 32px rgba(245, 158, 11, 0.15);
 }
 
-[data-theme="dark"] .skill-badge-analytics {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.28));
-    border-color: rgba(245, 158, 11, 0.4);
-}
-
-[data-theme="dark"] .skill-badge-genai {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(217, 119, 6, 0.25));
-    border-color: rgba(168, 85, 247, 0.4);
-}
-
-[data-theme="dark"] .skill-badge-tools {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(217, 119, 6, 0.25));
-    border-color: rgba(59, 130, 246, 0.4);
-}
-
-[data-theme="dark"] .skill-badge-web {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(217, 119, 6, 0.25));
-    border-color: rgba(16, 185, 129, 0.4);
+[data-theme="dark"] .skill-icon-badge {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.28);
+    color: #FBBF24;
 }
 
 [data-theme="dark"] .skill-tag-pill {
@@ -4635,7 +4602,7 @@ section:nth-of-type(even) {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1100px) and (min-width: 681px) {
+@media (max-width: 960px) and (min-width: 681px) {
     .skills-cards-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;

@@ -105,7 +105,7 @@ const portfolioData = {
             startDateTime: "2026-01",
             endDateTime: "",
             description: "Performed image annotation, CYU action-item evaluation, text-to-image safety and quality rating, and model performance assessments.",
-            // stats: ["..."], // Optional: add your verified stats array here when ready
+            stats: ["2000+ Safety Translations", "100+ Image Bias evaluations", "4+ Projects"], // Optional: add your verified stats array here when ready
             skills: ["Image Annotation", "CYU Action Items", "Text-to-Image Rating", "Performance Rating", "Image Safety"]
         },
         {
@@ -118,7 +118,7 @@ const portfolioData = {
             startDateTime: "2024-09",
             endDateTime: "2025-05",
             description: "Reviewed LLM responses for RLHF and SFT, assessing instruction adherence, truthfulness, reasoning and safety compliance.",
-            stats: ["500+ tasks", "95%+ quality score", "4+ projects"],
+            stats: ["500+ tasks", "95%+ quality score", "5+ projects"],
             skills: ["RLHF", "SFT Annotation", "Response Evaluation", "AI Safety", "Prompt Engineering"]
         },
         {
@@ -145,7 +145,7 @@ const portfolioData = {
         typeof crimeDataProject !== 'undefined' ? crimeDataProject : null
     ].filter(Boolean),
 
-    // Skills Section (2x2 Category Cards)
+    // Skills Section (3 Category Cards)
     skills: [
         {
             category: "Data Analytics",
@@ -169,38 +169,30 @@ const portfolioData = {
         {
             category: "Generative AI",
             iconKey: "genai",
-            description: "Training and auditing LLMs and multimodal image models for safety, bias mitigation, and accuracy.",
+            description: "Auditing LLMs and image models for safety, bias and accuracy.",
             items: [
                 "Prompt Engineering",
-                "RLHF & SFT Evaluation",
-                "Multilingual Safety Translation",
-                "Multimodal Image Safety",
-                "Bias & Policy Auditing",
-                "AI Quality & Safety",
+                "RLHF & SFT Eval",
+                "Text-to-SQL",
+                "Image Safety",
+                "Bias Auditing",
+                "AI Safety",
+                "Safety Translation",
                 "Hallucination Detection",
-                "Text-to-SQL Generation",
                 "Automated Insights & Summarization"
             ]
         },
         {
             category: "Tools & Technologies",
             iconKey: "tools",
-            description: "Databases, version control and development environments.",
+            description: "Databases, spreadsheets, version control and dev environments.",
             items: [
                 "SQL Server (SSMS)",
                 "MySQL",
+                "Google Sheets",
                 "Git & GitHub",
                 "Jupyter Notebook",
                 "VS Code"
-            ]
-        },
-        {
-            category: "Web",
-            iconKey: "web",
-            description: "Front-end basics for building and styling pages.",
-            items: [
-                "HTML 5",
-                "CSS 3"
             ]
         }
     ],
