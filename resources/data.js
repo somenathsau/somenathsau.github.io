@@ -25,62 +25,42 @@ const portfolioData = {
     },
 
 
-    // About Me / My Expertise
+    // About Me / What I Work On
     about: {
         domains: [
             {
-                badge: "Data Analytics & BI",
-                badgeIcon: "bar-chart-2",
+                id: "data",
+                icon: "bar-chart-2",
                 title: "Data Analytics & BI",
-                summary: "Transforming raw data into clean models, automated reporting pipelines, and interactive KPI dashboards that empower decision-making.",
-                illustration: "resources/assets/images/expertise_data_analytics.png",
-                fallbackIllustration: "resources/assets/images/expertise_data.png",
-                highlights: [
-                    {
-                        title: "Automated Dashboards & KPI Tracking",
-                        desc: "Developing interactive Power BI & Excel dashboards with DAX measures, dynamic slicers, and drill-through reporting."
-                    },
-                    {
-                        title: "Relational Modeling & Advanced SQL",
-                        desc: "Structuring clean star schemas, writing multi-table joins, CTEs, and window functions to aggregate enterprise data."
-                    },
-                    {
-                        title: "Exploratory & Statistical Analysis",
-                        desc: "Leveraging Python (Pandas, NumPy) to analyze revenue drivers, detect trends, conduct cohort analysis, and surface insights."
-                    },
-                    {
-                        title: "ETL Workflows & Quality Assurance",
-                        desc: "Cleaning, restructuring, and validating messy real-world datasets into reliable, standardized reporting tables."
-                    }
+                summary: "Turning raw data into clean models and decision-ready dashboards.",
+                bullets: [
+                    "Automated Power BI and Excel dashboards",
+                    "Star schemas, CTEs and window-function SQL",
+                    "Python (Pandas, NumPy) exploratory analysis",
+                    "ETL workflows and data quality checks"
                 ],
-                techStack: ["Power BI", "SQL", "Python", "Advanced Excel", "DAX", "Data Modeling", "ETL", "Tableau"]
+                stats: [
+                    { value: "5", label: "Analytics case studies" },
+                    { value: "85%+", label: "ML model accuracy" }
+                ],
+                techStack: ["Power BI", "SQL", "Python", "Advanced Excel", "DAX", "Tableau"]
             },
             {
-                badge: "Generative AI & LLM Evaluation",
-                badgeIcon: "sparkles",
+                id: "ai",
+                icon: "sparkles",
                 title: "Generative AI & LLM Evaluation",
-                summary: "Auditing, benchmarking, and aligning state-of-the-art LLMs through rigorous RLHF evaluations, prompt engineering, and safety auditing to ensure accuracy and truthfulness.",
-                illustration: "resources/assets/images/expertise_genai.png",
-                fallbackIllustration: "resources/assets/images/ai-domain.png",
-                highlights: [
-                    {
-                        title: "RLHF & SFT Human Evaluation",
-                        desc: "Completed 500+ qualitative tasks assessing instruction following, multi-turn coherence, and reasoning accuracy."
-                    },
-                    {
-                        title: "Truthfulness & Hallucination Auditing",
-                        desc: "Rigorously verifying model calculations, quantitative claims, and factual citations against authoritative ground truth."
-                    },
-                    {
-                        title: "Prompt Engineering & Query Synthesis",
-                        desc: "Crafting structured system prompts, few-shot templates, and Text-to-SQL workflows to reliably extract analytical answers."
-                    },
-                    {
-                        title: "Safety, Policy & SxS Benchmarking",
-                        desc: "Performing side-by-side model evaluations to identify failure patterns, bias, and policy compliance across diverse test cases."
-                    }
+                summary: "Auditing LLMs and image models for safety, bias and accuracy.",
+                bullets: [
+                    "RLHF, SFT and hallucination auditing",
+                    "Multilingual NSFW and harmful-term translation",
+                    "Image safety, distortion and bias evaluation",
+                    "Prompt engineering and Text-to-SQL synthesis"
                 ],
-                techStack: ["RLHF Evaluation", "Prompt Engineering", "Text-to-SQL", "Model Auditing", "AI Safety", "SxS Benchmarking"]
+                stats: [
+                    { value: "2,000+", label: "Safety translations" },
+                    { value: "500+", label: "RLHF evaluations" }
+                ],
+                techStack: ["RLHF", "AI Safety", "Multimodal Eval", "Bias Auditing", "Text-to-SQL"]
             }
         ]
     },
@@ -88,43 +68,28 @@ const portfolioData = {
     // Education
     education: [
         {
-            badge: "KIIT",
-            institution: "Kalinga Institute of Industrial Technology",
-            years: "2022–2024",
             degree: "Master of Computer Applications",
-            location: "BBSR, Odisha",
-            score: "7.83",
-            scoreLabel: "CGPA",
-            tag: "Computer Applications",
-            description: "Specializing in Data Science and Big Data",
-            logo: "resources/assets/icons/kiit-logo.webp",
-            website: "https://kiit.ac.in/"
+            institution: "KIIT University, Bhubaneswar",
+            years: "2022 - 2024",
+            score: "7.83 CGPA",
+            specialization: "Data Science and Big Data",
+            logo: "resources/assets/icons/kiit-logo.webp"
         },
         {
-            badge: "TACT",
-            institution: "Trident Academy of Creative Technology",
-            years: "2018–2021",
             degree: "Bachelor of Computer Applications",
-            location: "BBSR, Odisha",
-            score: "7.47",
-            scoreLabel: "CGPA",
-            tag: "Computer Application",
-            description: "Foundational programming and database management",
-            logo: "resources/assets/icons/trident-logo.webp",
-            website: "https://tact.ac.in/"
+            institution: "TACT (Utkal University, Bhubaneswar)",
+            years: "2018 - 2021",
+            score: "7.47 CGPA",
+            specialization: "Big Data and Cloud Computing",
+            logo: "resources/assets/icons/trident-logo.webp"
         },
         {
-            badge: "XII",
-            institution: "Sai +2 Science College",
-            years: "2016–2018",
-            degree: "Higher Secondary Examination",
-            location: "Palbani, Baripada",
-            score: "Passed",
-            scoreLabel: "",
-            tag: "Science",
-            description: "Specializing in Mathematics, Statistics, and Computer Science with Physics and Chemistry.",
-            logo: "resources/assets/icons/sai-logo.webp",
-            website: "https://saihss.in/"
+            degree: "Higher Secondary (12th)",
+            institution: "Sai +2 Science College, Palbani",
+            years: "2016 - 2018",
+            score: "CHSE Board",
+            specialization: "Science (PCM & IT)",
+            logo: "resources/assets/icons/sai-logo.webp"
         }
     ],
 
@@ -152,14 +117,12 @@ const portfolioData = {
             duration: "Sep 2024 – May 2025",
             type: "Freelance",
             metrics: [
-                { val: "500+", label: "Tasks done" },
-                { val: "95%", label: "Accuracy" },
-                { val: "4+", label: "Projects Contributed" }
+                { val: "2,000+", label: "Safety Translations" },
+                { val: "500+", label: "RLHF Tasks" },
+                { val: "95%", label: "Accuracy" }
             ],
-            techStack: ["RLHF", "SFT Annotation", "Response Evaluation", "AI safety", "Prompt Engineering", "LLM Assessment"],
-            description: "Completed 500+ RLHF and SFT evaluation tasks, reviewing LLM responses across open-ended " +
-                "and structured prompts. Assessed outputs for instruction adherence, truthfulness, " +
-                "reasoning quality, and safety compliance, maintaining 95%+ quality accuracy."
+            techStack: ["RLHF", "AI Safety", "Multilingual Safety", "Image Safety", "Bias Auditing", "Prompt Engineering"],
+            description: "Completed 500+ RLHF/SFT evaluation tasks and 2,000+ multilingual translations of harmful, explicit (18+), and sensitive terminology to train model safety filters. Audited image-generation outputs for visual distortion, factual errors, legal compliance, and religious or cultural bias while maintaining 95%+ quality accuracy."
         }
 
     ],
@@ -197,15 +160,17 @@ const portfolioData = {
         {
             category: "Generative AI",
             iconKey: "genai",
-            description: "Leveraging LLMs for automated analytics, query generation, and model evaluation.",
+            description: "Training and auditing LLMs and multimodal image models for safety, bias mitigation, and accuracy.",
             items: [
                 "Prompt Engineering",
                 "RLHF & SFT Evaluation",
-                "Text-to-SQL Generation",
-                "Automated Insights & Summarization",
+                "Multilingual Safety Translation",
+                "Multimodal Image Safety",
+                "Bias & Policy Auditing",
                 "AI Quality & Safety",
                 "Hallucination Detection",
-                "AI Workflow Automation"
+                "Text-to-SQL Generation",
+                "Automated Insights & Summarization"
             ]
         },
         {
@@ -234,13 +199,12 @@ const portfolioData = {
     // Certifications
     certifications: [
         {
-            title: "6 Months Training programme in Data Analytics",
+            title: "6 Months Training Programme in Data Analytics",
             issuer: "EME Academy, Kolkata",
             year: "Oct 2026",
             image: "resources/assets/certificate/FreeCodeCampDA.png",
             credentialLink: "https://drive.google.com/file/d/1NITEIUVV6bcSntV6AV7su-meiF3-fQ4A/view?usp=sharing",
-            status: "Completed",
-            tags: ["Excel", "Power BI", "SQL", "Python", "Tableau", "Statistics"]
+            status: "Completed"
         },
         {
             title: "30 Days Power BI Micro Course",
@@ -248,8 +212,7 @@ const portfolioData = {
             year: "Aug 2026",
             image: "resources/assets/certificate/SC-G5N0MNQ4HR.png",
             credentialLink: "https://drive.google.com/file/d/1YVsL0f3A75j3Uv_rIGD2uVEqaHGaT1NF/view?usp=sharing",
-            status: "Completed",
-            tags: ["Power BI", "DAX", "Data Modeling", "Dashboard"]
+            status: "Completed"
         },
         {
             title: "Career Essentials in Data Analysis",
@@ -257,8 +220,7 @@ const portfolioData = {
             year: "June 2025",
             image: "resources/assets/certificate/LinkedinDA.jpg",
             credentialLink: "https://www.linkedin.com/learning/certificates/1899cbc5a9bcf6d12c823c702aeed4c975e463580ebceb87222d61ca65718aee",
-            status: "Completed",
-            tags: ["Data Analysis", "Excel", "SQL", "BI Reporting"]
+            status: "Completed"
         },
         {
             title: "Deloitte Data Analytics Simulation",
@@ -266,17 +228,15 @@ const portfolioData = {
             year: "May 2025",
             image: "resources/assets/certificate/DeloitteDA.png",
             credentialLink: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_cYkMuanGSYDTrvMry_1748362553606_completion_certificate.pdf",
-            status: "Completed",
-            tags: ["Data Analytics", "Forecasting", "Tableau", "Insights"]
+            status: "Completed"
         },
         {
-            title: "AWS Academy Cloud Foundations",
-            issuer: "Amazon Web Services (AWS)",
+            title: "AWS Academy Graduate - Cloud Foundations",
+            issuer: "AWS Academy",
             year: "Sept 2023",
             image: "resources/assets/certificate/AWS2023.png",
             credentialLink: "https://www.credly.com/badges/2022e39a-a797-4f35-a533-5a15904b193b",
-            status: "Completed",
-            tags: ["Cloud Computing", "AWS", "Security", "Architecture"]
+            status: "Completed"
         },
         {
             title: "Red Hat System Administration I (RH124)",
@@ -284,8 +244,7 @@ const portfolioData = {
             year: "Sept 2023",
             image: "resources/assets/certificate/RH124.png",
             credentialLink: "https://drive.google.com/file/d/10hKq3nuzWNbJDoVwxEaj7O4YDy9MGqMQ/view?usp=sharing",
-            status: "Completed",
-            tags: ["Linux", "Red Hat", "SysAdmin", "Shell"]
+            status: "Completed"
         }
     ]
 };

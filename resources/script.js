@@ -100,116 +100,98 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-        // 2. Render About Section (My Expertise — Unboxed Modern Editorial Flow)
+    // 2. Render About Section ("What I work on" — Side-by-Side Cards)
     const knowledgeContainer = document.getElementById('knowledgeContainer');
     if (knowledgeContainer && portfolioData.about && portfolioData.about.domains) {
-        knowledgeContainer.innerHTML = ''; // Clear
+        knowledgeContainer.innerHTML = '';
 
-        // Open Editorial Flow (Zero Cards / Zero Filter Bar / Clean Direct Flow)
-        const flowContainer = document.createElement('div');
-        flowContainer.className = 'expertise-open-flow';
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const grid = document.createElement('div');
+        grid.className = 'expertise-cards-grid';
 
         portfolioData.about.domains.forEach((domain, index) => {
-            const isReverse = index % 2 !== 0;
-
-            // Unboxed 2x2 capabilities matrix with sleek left accent bars
-            const capabilitiesHtml = (domain.highlights || []).map((h, hi) => `
-                <div class="open-capability-cell">
-                    <div class="open-cap-header">
-                        <span class="open-cap-index">${String(hi + 1).padStart(2, '0')}.</span>
-                        <h4 class="open-cap-title">${h.title}</h4>
-                    </div>
-                    <p class="open-cap-desc">${h.desc}</p>
-                </div>
+            const bulletsHtml = (domain.bullets || []).map((bullet, bi) => `
+                <li>
+                    <span class="expertise-bullet-num" aria-hidden="true">${String(bi + 1).padStart(2, '0')}.</span>
+                    <span class="expertise-bullet-text">${bullet}</span>
+                </li>
             `).join('');
 
-            // Clean minimalist technology chips
-            const techPillsHtml = (domain.techStack || []).map(t => `
-                <span class="open-tech-chip">${t}</span>
-            `).join('');
-
-            const row = document.createElement('div');
-            row.className = `expertise-feature-row ${isReverse ? 'reverse' : ''} fade-up`;
-            row.dataset.domainIndex = index;
-
-            row.innerHTML = `
-                <div class="expertise-visual-canvas">
-                    <div class="expertise-ambient-glow"></div>
-                    <div class="expertise-artwork-anchor">
-                        <img src="${domain.illustration}" 
-                             alt="${domain.title}" 
-                             class="expertise-floating-artwork"
-                             loading="lazy"
-                             onerror="if(this.src!=='${domain.fallbackIllustration}'){this.src='${domain.fallbackIllustration}';}">
-                    </div>
-                </div>
-
-                <div class="expertise-editorial-column">
-                    <h3 class="expertise-editorial-title">${domain.title}</h3>
-                    <p class="expertise-editorial-lead">${domain.summary}</p>
-
-                    <div class="expertise-open-capabilities">
-                        ${capabilitiesHtml}
-                    </div>
-
-                    <div class="expertise-editorial-tools">
-                        <span class="editorial-tools-prefix">Core Stack:</span>
-                        <div class="editorial-tools-list">
-                            ${techPillsHtml}
+            const statsHtml = (domain.stats && domain.stats.length) ? `
+                <div class="expertise-proof-row">
+                    ${domain.stats.map(s => `
+                        <div class="expertise-proof-item">
+                            <strong class="expertise-proof-val">${s.value}</strong>
+                            <span class="expertise-proof-label">${s.label}</span>
                         </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            const chipsHtml = (domain.techStack || []).map(t => `
+                <span class="expertise-chip">${t}</span>
+            `).join('');
+
+            const card = document.createElement('article');
+            card.className = `expertise-card fade-up${prefersReducedMotion ? ' visible' : ''}`;
+            if (!prefersReducedMotion) {
+                card.style.transitionDelay = `${index * 0.08}s`;
+            }
+
+            card.innerHTML = `
+                <div class="expertise-card-top">
+                    <span class="expertise-card-icon" aria-hidden="true">
+                        <i data-lucide="${domain.icon || 'bar-chart-2'}"></i>
+                    </span>
+                    <h3 class="expertise-card-title">${domain.title}</h3>
+                </div>
+
+                <p class="expertise-card-summary">${domain.summary}</p>
+
+                <ol class="expertise-bullets-list">
+                    ${bulletsHtml}
+                </ol>
+
+                ${statsHtml}
+
+                <div class="expertise-stack-row">
+                    <span class="expertise-stack-label">Core stack</span>
+                    <div class="expertise-stack-chips">
+                        ${chipsHtml}
                     </div>
                 </div>
             `;
 
-            flowContainer.appendChild(row);
-
-            // Add hairline separator between domains
-            if (index < portfolioData.about.domains.length - 1) {
-                const divider = document.createElement('div');
-                divider.className = 'expertise-open-divider';
-                divider.innerHTML = `
-                    <span class="open-divider-line"></span>
-                    <span class="open-divider-glyph">✦</span>
-                    <span class="open-divider-line"></span>
-                `;
-                flowContainer.appendChild(divider);
-            }
+            grid.appendChild(card);
         });
 
-        knowledgeContainer.appendChild(flowContainer);
+        knowledgeContainer.appendChild(grid);
+
         if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    // 3. Render Education Section (Option H — Illustrated Badge Card Stack with Logos)
+    // 3. Render Education Section (Modern Centered 3-Column Cards)
     const educationGrid = document.getElementById('educationGrid');
     if (educationGrid) {
         educationGrid.innerHTML = '';
         portfolioData.education.forEach(edu => {
             const card = document.createElement('div');
-            card.className = 'edu-option-h-card fade-up';
-            
-            const scoreText = edu.scoreLabel ? `${edu.score} ${edu.scoreLabel}` : edu.score;
+            card.className = 'edu-modern-card fade-up';
             
             const logoHtml = edu.logo 
-                ? `<img src="${edu.logo}" alt="${edu.badge}" class="edu-h-badge-img">`
-                : `<span class="edu-h-badge-initials">${edu.badge}</span>`;
+                ? `<img src="${edu.logo}" alt="${edu.institution} logo" class="edu-badge-logo" loading="lazy">`
+                : `<span>🎓</span>`;
             
             card.innerHTML = `
-                <div class="edu-h-badge-container">
-                    <div class="edu-h-badge-circle">
-                        ${logoHtml}
-                    </div>
+                <div class="edu-circle-badge">
+                    ${logoHtml}
                 </div>
-                <div class="edu-h-content">
-                    <div class="edu-h-header">
-                        <h3 class="edu-h-degree">${edu.degree}</h3>
-                        <span class="edu-h-years">${edu.years}</span>
-                    </div>
-                    <div class="edu-h-institution">${edu.institution}, ${edu.location}</div>
-                    <div class="edu-h-badges">
-                        <span class="edu-badge-blue">${scoreText}</span>
-                        <span class="edu-badge-green">${edu.description}</span>
-                    </div>
+                <h3 class="edu-degree-title">${edu.degree}</h3>
+                <p class="edu-institution-name">${edu.institution}</p>
+                <span class="edu-year-range">${edu.years}</span>
+                <div class="edu-pills-wrap">
+                    <span class="edu-score-pill">${edu.score}</span>
+                    ${edu.specialization ? `<span class="edu-specialization-pill">${edu.specialization}</span>` : ''}
                 </div>
             `;
             educationGrid.appendChild(card);
@@ -734,6 +716,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return techString.includes('sql');
             } else if (normalizedFilter === 'python') {
                 return techString.includes('python');
+            } else if (normalizedFilter === 'data') {
+                return techString.includes('excel') || techString.includes('power bi') || techString.includes('sql') || techString.includes('python') || categoryString.includes('analytics') || categoryString.includes('intelligence');
+            } else if (normalizedFilter === 'ai') {
+                return /\b(ai|llm|genai|generative|rlhf|prompt|gpt|nlp)\b/.test(fullText);
             }
             return true;
         });
@@ -741,9 +727,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (filteredProjectsWithIndex.length === 0) {
             projectsGrid.innerHTML = `
                 <div class="no-projects-msg">
-                    <p>No projects found matching "<strong>${filter}</strong>".</p>
+                    <p>No projects found matching "<strong>${filter}</strong>" yet.</p>
+                    <button type="button" class="btn-secondary" id="resetProjectFilterBtn">View All Projects</button>
                 </div>
             `;
+            const resetBtn = document.getElementById('resetProjectFilterBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    document.querySelectorAll('.project-slicer-btn').forEach(b => {
+                        b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+                    });
+                    renderProjects('all');
+                });
+            }
             return;
         }
 
@@ -792,7 +788,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.renderProjects = renderProjects;
-    renderProjects('all');
+    const initialFilterParam = new URLSearchParams(window.location.search).get('filter');
+    renderProjects(initialFilterParam || 'all');
+
+    window.applyProjectFilterAndNavigate = function (filterKey) {
+        const targetFilter = (filterKey || 'all').toLowerCase().trim();
+        document.querySelectorAll('.project-slicer-btn').forEach(b => {
+            const btnFilter = b.getAttribute('data-filter');
+            b.classList.toggle('active', btnFilter === targetFilter || (targetFilter === 'data' && btnFilter === 'all'));
+        });
+        renderProjects(targetFilter);
+        if (typeof setActiveSection === 'function') {
+            setActiveSection('projects', true, true);
+        } else {
+            const projSec = document.getElementById('projects');
+            if (projSec) projSec.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
+    if (initialFilterParam) {
+        document.querySelectorAll('.project-slicer-btn').forEach(b => {
+            const btnFilter = b.getAttribute('data-filter');
+            b.classList.toggle('active', btnFilter === initialFilterParam || (initialFilterParam === 'data' && btnFilter === 'all'));
+        });
+    }
 
     // Attach Project Slicer Filter Listeners
     document.querySelectorAll('.project-slicer-btn').forEach(btn => {
@@ -930,8 +949,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lower.includes('workflow') && lower.includes('ai')) return skillIcons['AI Workflow Automation'];
             if (lower.includes('rlhf')) return skillIcons['RLHF Evaluation'];
             if (lower.includes('prompt')) return skillIcons['Prompt Engineering'];
-            if (lower.includes('response')) return skillIcons['Response Evaluation'];
-            if (lower.includes('safety')) return skillIcons['AI Quality & Safety'];
+            if (lower.includes('response') || lower.includes('bias') || lower.includes('policy')) return skillIcons['Response Evaluation'];
+            if (lower.includes('safety') || lower.includes('image')) return skillIcons['AI Quality & Safety'];
             if (lower === 'sql') return skillIcons['SQL'];
 
             return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>`;
@@ -1048,12 +1067,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeTitle = (cert.title || '').replace(/'/g, "\\'");
             const issuerLine = cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer;
 
-            const tagsHtml = (cert.tags && cert.tags.length > 0) ? `
-                <div class="cert-tags-row">
-                    ${cert.tags.map(t => `<span class="cert-pill-tag">${t}</span>`).join('')}
-                </div>
-            ` : '';
-
             card.innerHTML = `
                 <div class="cert-card-inner">
                     <div class="cert-thumb-box" title="Click to preview certificate" onclick="openCertificatePreview('${cert.image}', '${safeTitle}')">
@@ -1072,7 +1085,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="cert-content-area">
                         <h3 class="cert-title-text">${cert.title}</h3>
                         <p class="cert-issuer-text">${issuerLine}</p>
-                        ${tagsHtml}
                         <div class="cert-actions-row">
                             ${cert.credentialLink ? `
                                 <a href="${cert.credentialLink}" target="_blank" rel="noopener noreferrer" class="cert-btn-verify">
@@ -1344,7 +1356,11 @@ document.addEventListener('DOMContentLoaded', () => {
             lastSegment = segments.length > 1 ? segments[segments.length - 2] : '';
         }
         
-        const validSections = ['home', 'about', 'projects', 'skills', 'experience', 'education', 'certifications', 'contact'];
+        if (lastSegment === 'education' || lastSegment === 'certifications') {
+            return 'qualifications';
+        }
+        
+        const validSections = ['home', 'about', 'projects', 'skills', 'experience', 'qualifications', 'contact'];
         if (lastSegment) {
             if (validSections.includes(lastSegment)) {
                 return lastSegment;
@@ -1430,7 +1446,12 @@ document.addEventListener('DOMContentLoaded', () => {
             routeForUrl = matchedProj.slug;
         }
 
-        const validSections = ['home', 'about', 'projects', 'skills', 'experience', 'education', 'certifications', 'contact'];
+        if (rawId === 'education' || rawId === 'certifications') {
+            rawId = 'qualifications';
+            routeForUrl = 'qualifications';
+        }
+        
+        const validSections = ['home', 'about', 'projects', 'skills', 'experience', 'qualifications', 'contact'];
         let activeId = validSections.includes(rawId) ? rawId : 'home';
 
         if (!validSections.includes(rawId) && !isProjectDetail) {
@@ -1537,7 +1558,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Mobile Scrollspy ---
-    const mobileSectionsList = ['home', 'about', 'projects', 'skills', 'experience', 'education', 'certifications', 'contact'];
+    const mobileSectionsList = ['home', 'about', 'projects', 'skills', 'experience', 'qualifications', 'contact'];
     
     function handleMobileScrollspy() {
         if (!isMobileMode()) return;
