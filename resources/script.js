@@ -38,16 +38,13 @@ document.addEventListener('DOMContentLoaded', () => {
                      sizes="(max-width: 768px) 300px, 400px"
                      alt="${portfolioData.name}" 
                      width="300" height="420"
+                     decoding="async"
                      fetchpriority="high">
             </div>
         `;
     }
 
-    // Update both resume buttons
-    // Update both resume buttons
-    const heroResumeBtn = document.getElementById('heroResumeBtn');
-    const contactResumeBtn = document.getElementById('contactResumeBtn');
-    
+    // Update resume modal & download buttons
     function getResumeUrl() {
         if (!portfolioData.resumeLink) return '';
         if (portfolioData.resumeLink.startsWith('http://') || portfolioData.resumeLink.startsWith('https://')) {
@@ -63,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadResumeBtn = document.getElementById('downloadResumeBtn');
     if (downloadResumeBtn) {
         downloadResumeBtn.href = getResumeUrl();
-        downloadResumeBtn.setAttribute('download', 'Somenath-Sau-DataAnalyst.pdf');
+        downloadResumeBtn.setAttribute('download', 'Somenath-Sau-Resume.pdf');
     }
     const openResumeNewTab = document.getElementById('openResumeNewTab');
     if (openResumeNewTab) {
@@ -90,13 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </a>
         `;
         if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
-
-    // Render Hero Highlights (Replacing Ticker)
-    const heroSkillsContainer = document.getElementById('heroSkillsTicker');
-    if (heroSkillsContainer) {
-        heroSkillsContainer.className = 'hero-highlights'; // Change class
-        heroSkillsContainer.innerHTML = ''; // Clear
     }
 
 
@@ -179,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'edu-modern-card fade-up';
             
             const logoHtml = edu.logo 
-                ? `<img src="${edu.logo}" alt="${edu.institution} logo" class="edu-badge-logo" loading="lazy">`
+                ? `<img src="${edu.logo}" alt="${edu.institution} logo" class="edu-badge-logo" loading="lazy" decoding="async">`
                 : `<span>🎓</span>`;
             
             card.innerHTML = `
@@ -223,7 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parts = item.duration.split(/[-–—]/);
                 return parseMonthYear(parts[1] || parts[0]);
             };
-            return getEndDate(b) - getEndDate(a);
+            const endDiff = getEndDate(b) - getEndDate(a);
+            if (endDiff !== 0) return endDiff;
+            const getStartDate = (item) => {
+                if (item.startDate) return parseMonthYear(item.startDate);
+                if (!item.duration) return new Date(0);
+                const parts = item.duration.split(/[-–—]/);
+                return parseMonthYear(parts[0]);
+            };
+            return getStartDate(b) - getStartDate(a);
         });
 
         sortedExperience.forEach((exp, index) => {
@@ -750,7 +748,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.innerHTML = `
                 <div class="project-card-image">
                     <div class="project-image-wrapper open-project-btn" data-slug="${slug}" data-index="${originalIndex}" title="Click to view detailed analytics case study">
-                        <img src="${project.image}" alt="${project.title}" loading="lazy">
+                        <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async">
                         <div class="project-image-overlay">
                             <span class="project-image-badge"><i data-lucide="bar-chart-3"></i> View Case Study</span>
                         </div>
@@ -1059,7 +1057,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="cert-card-inner">
                     <div class="cert-thumb-box" title="Click to preview certificate" onclick="openCertificatePreview('${cert.image}', '${safeTitle}')">
                         ${cert.image ? `
-                            <img src="${cert.image}" alt="${cert.title}" class="cert-thumb-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img src="${cert.image}" alt="${cert.title}" class="cert-thumb-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         ` : ''}
                         <div class="cert-thumb-fallback" style="${cert.image ? 'display: none;' : 'display: flex;'}">
                             <svg width="34" height="26" viewBox="0 0 34 26" fill="none">
@@ -1283,50 +1281,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     fadeUpElements.forEach(el => observer.observe(el));
-
-    // Section Reveal Observer Removed per User Request
-
-
-    // Typing Effect Logic
-    // Must re-select the element as it might have been dynamically affected (though here it's static in HTML, good practice)
-    const textElement = document.querySelector('.typing-text');
-    if (textElement) {
-        const words = portfolioData.typingSkills;
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typeSpeed = 100;
-
-        function type() {
-            const currentWord = words[wordIndex];
-
-            if (isDeleting) {
-                textElement.textContent = currentWord.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 50;
-            } else {
-                textElement.textContent = currentWord.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 100;
-            }
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                isDeleting = true;
-                typeSpeed = 2000;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(type, typeSpeed);
-        }
-        type();
-    }
-    // 3D Tilt Effect REMOVED
-    // Cards now use CSS transform: translateY(-5px) for a subtle lift effect.
-
-
 
     // --- SINGLE PAGE APPLICATION (SPA) CLEAN URL ROUTING ---
     function getCurrentRoute() {
@@ -1568,23 +1522,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.addEventListener('scroll', handleMobileScrollspy, { passive: true });
-
-    // Intersection Observer for scroll animations on mobile
-    if ('IntersectionObserver' in window) {
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.fade-up').forEach(el => {
-            fadeObserver.observe(el);
-        });
-    } else {
-        document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-    }
 
     // Window Resize Handler to switch cleanly between Desktop & Mobile modes
     let previousIsMobile = isMobileMode();

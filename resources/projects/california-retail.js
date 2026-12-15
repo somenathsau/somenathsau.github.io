@@ -24,10 +24,10 @@ const californiaRetailProject = {
     techStack: ["Microsoft Excel", "Excel Data Model", "Power Pivot", "DAX", "Data Visualization"],
     category: "Retail Analytics",
     datasetScope: "99K+ Records",
-    image: "resources/assets/images/CMCS2123.png",
+    image: "resources/assets/images/CMCS2123.webp",
     images: [
-        "resources/assets/images/CMCS2123.png",
-        "resources/assets/images/Mall.png"
+        "resources/assets/images/CMCS2123.webp",
+        "resources/assets/images/Mall.webp"
     ],
     codeLink: "https://github.com/somenathsau/Excel-Projects/tree/main/P1-California_Retail_Sales_Analysis",
     demoLink: "https://1drv.ms/x/c/451F38CD7B3963F9/IQBFGRKfvbVGSYZa-Vi-SkxdAR-LuJ0s4AhJxUmpy9Gvl6M?e=rWvpfF"

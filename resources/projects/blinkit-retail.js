@@ -25,13 +25,13 @@ const blinkitAnalysis = {
     techStack: ["Power BI", "DAX", "Data Modeling", "Business Intelligence", "KPI Dashboard"],
     category: "Business Intelligence",
     datasetScope: "166K+ Records",
-    image: "resources/assets/images/blinkit-sales.png",
+    image: "resources/assets/images/blinkit-sales.webp",
     images: [
-        "resources/assets/images/blinkit-sales.png",
-        "resources/assets/images/blinkit-delivery.png",
-        "resources/assets/images/blinkit-inventory.png",
-        "resources/assets/images/blinkit-marketing.png",
-        "resources/assets/images/blinkit-cs.png"
+        "resources/assets/images/blinkit-sales.webp",
+        "resources/assets/images/blinkit-delivery.webp",
+        "resources/assets/images/blinkit-inventory.webp",
+        "resources/assets/images/blinkit-marketing.webp",
+        "resources/assets/images/blinkit-cs.webp"
     ],
     codeLink: "https://github.com/somenathsau/Blinkit-Business-and-Inventory-Analysis",
     demoLink: "https://1drv.ms/u/c/451F38CD7B3963F9/IQAq39KlnD3KTKylGqIEDqGqAWMY8zRC4kWALMLstFXOV-I?e=auxl6e"

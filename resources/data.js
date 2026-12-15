@@ -1,21 +1,21 @@
 const portfolioData = {
     // Personal Details
     name: "SOMENATH SAU",
-    role: "Data Analyst",
+    role: "MIS Executive & Data Analyst",
     rolePrefix: "Specializing in :",
     roles: [
-        "Business Intelligence & Reporting",
-        "Automated Dashboards & KPI Tracking",
-        "SQL & Python Data Analytics",
-        "Data Modeling & Quality Assurance"
+        "MIS Executive & Data Analyst",
+        "MIS Reporting & BI Dashboards",
+        "Excel & Power BI Automation",
+        "SQL & Python Data Analytics"
     ],
-    microline: "SQL | Python | Power BI | Advanced Excel | Data Modeling | ETL",
+    microline: "MIS Reporting | Advanced Excel | Power BI | SQL | Python | ETL",
     heroImage: "resources/assets/hero/Somenath_Sau.webp",
-    resumeLink: "resources/assets/docs/Somenath-Sau-DataAnalyst.pdf",
+    resumeLink: "resources/assets/docs/Somenath-Sau-Resume.pdf",
     resumeDocx: "resources/assets/docs/Somenath-Sau-DataAnalyst.docx",
     email: "somenathsau@gmail.com",
 
-    bio: "Results-driven Data Analyst dedicated to transforming complex datasets into clear, actionable business insights. Experienced in building automated dashboards, optimizing reporting workflows, and leveraging SQL, Python, and Power BI to empower data-driven decisions.",
+    bio: "MIS Executive & Data Analyst with experience in automating daily, weekly, and monthly MIS reports, building interactive Power BI & Excel dashboards, and leveraging SQL and Python to deliver actionable business insights.",
 
     // Social Links
     socialLinks: {
@@ -96,7 +96,7 @@ const portfolioData = {
     // Experience
     experience: [
         {
-            role: "AI Annotation & Evaluation Contributor",
+            role: "AI Annotator & Language Expert",
             type: "Freelance",
             company: "OneForma (Centific Global Solutions Inc)",
             location: "Remote",
@@ -107,6 +107,19 @@ const portfolioData = {
             description: "Performed image annotation, CYU action-item evaluation, text-to-image safety and quality rating, and model performance assessments.",
             stats: ["2000+ Safety Translations", "100+ Image Bias evaluations", "4+ Projects"], // Optional: add your verified stats array here when ready
             skills: ["Image Annotation", "CYU Action Items", "Text-to-Image Rating", "Performance Rating", "Image Safety"]
+        },
+        {
+            role: "MIS Executive",
+            type: "Full-time",
+            company: "Landmine Soft",
+            location: "Bhubaneswar (Hybrid)",
+            startDate: "Feb 2024",
+            endDate: "Present",
+            startDateTime: "2024-02",
+            endDateTime: "",
+            description: "Prepared and automated daily, weekly, and monthly MIS reports using Excel and Power BI to track operational KPIs and support business decisions.",
+            stats: [],
+            skills: ["Excel", "Power BI", "Daily / Weekly / Monthly MIS Reports", "KPI Reporting"]
         },
         {
             role: "AI Contributor",
@@ -203,7 +216,7 @@ const portfolioData = {
             title: "6 Months Training Programme in Data Analytics",
             issuer: "EME Academy, Kolkata",
             year: "Oct 2026",
-            image: "resources/assets/certificate/FreeCodeCampDA.png",
+            image: "resources/assets/certificate/FreeCodeCampDA.webp",
             credentialLink: "https://drive.google.com/file/d/1NITEIUVV6bcSntV6AV7su-meiF3-fQ4A/view?usp=sharing",
             status: "Completed"
         },
@@ -211,7 +224,7 @@ const portfolioData = {
             title: "30 Days Power BI Micro Course",
             issuer: "SkillCourse",
             year: "Aug 2026",
-            image: "resources/assets/certificate/SC-G5N0MNQ4HR.png",
+            image: "resources/assets/certificate/SC-G5N0MNQ4HR.webp",
             credentialLink: "https://drive.google.com/file/d/1YVsL0f3A75j3Uv_rIGD2uVEqaHGaT1NF/view?usp=sharing",
             status: "Completed"
         },
@@ -219,7 +232,7 @@ const portfolioData = {
             title: "Career Essentials in Data Analysis",
             issuer: "Microsoft & LinkedIn",
             year: "June 2025",
-            image: "resources/assets/certificate/LinkedinDA.jpg",
+            image: "resources/assets/certificate/LinkedinDA.webp",
             credentialLink: "https://www.linkedin.com/learning/certificates/1899cbc5a9bcf6d12c823c702aeed4c975e463580ebceb87222d61ca65718aee",
             status: "Completed"
         },
@@ -227,7 +240,7 @@ const portfolioData = {
             title: "Deloitte Data Analytics Simulation",
             issuer: "Deloitte Australia · Forage",
             year: "May 2025",
-            image: "resources/assets/certificate/DeloitteDA.png",
+            image: "resources/assets/certificate/DeloitteDA.webp",
             credentialLink: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_cYkMuanGSYDTrvMry_1748362553606_completion_certificate.pdf",
             status: "Completed"
         },
@@ -235,7 +248,7 @@ const portfolioData = {
             title: "AWS Academy Graduate - Cloud Foundations",
             issuer: "AWS Academy",
             year: "Sept 2023",
-            image: "resources/assets/certificate/AWS2023.png",
+            image: "resources/assets/certificate/AWS2023.webp",
             credentialLink: "https://www.credly.com/badges/2022e39a-a797-4f35-a533-5a15904b193b",
             status: "Completed"
         },
@@ -243,7 +256,7 @@ const portfolioData = {
             title: "Red Hat System Administration I (RH124)",
             issuer: "KIIT University",
             year: "Sept 2023",
-            image: "resources/assets/certificate/RH124.png",
+            image: "resources/assets/certificate/RH124.webp",
             credentialLink: "https://drive.google.com/file/d/10hKq3nuzWNbJDoVwxEaj7O4YDy9MGqMQ/view?usp=sharing",
             status: "Completed"
         }

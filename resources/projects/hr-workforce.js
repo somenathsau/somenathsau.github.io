@@ -32,12 +32,12 @@ const hrWorkforceProject = {
     techStack: ["Power BI", "SQL", "DAX", "Data Modeling", "Business Intelligence", "HR Analytics"],
     category: "Workforce Analytics",
     datasetScope: "10,000 Employees",
-    image: "resources/assets/images/HR1.png",
+    image: "resources/assets/images/HR1.webp",
     images: [
-        "resources/assets/images/HR1.png",
-        "resources/assets/images/HR2.png",
-        "resources/assets/images/HR3.png",
-        "resources/assets/images/HR4.png"
+        "resources/assets/images/HR1.webp",
+        "resources/assets/images/HR2.webp",
+        "resources/assets/images/HR3.webp",
+        "resources/assets/images/HR4.webp"
     ],
     codeLink: "https://github.com/somenathsau/HR-Workforce-Analysis",
     demoLink: "https://github.com/somenathsau/HR-Workforce-Analysis/blob/main/HR_Workforce_Analysis.sql"
